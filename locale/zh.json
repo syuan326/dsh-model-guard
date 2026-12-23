@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "模型护航",
+    "description": "监控主线会话的 KV Cache 命中率，稳定化工具定义顺序并在重试时补齐已锁定的 reasoningEffort；可选将标题生成、上下文压缩与记忆抽取旁路到你配置的模型，主线对话模型永不被改写。默认关闭路由，配置目标模型并设 routingEnabled 为 true 后生效。指标追加写入 $DSH_HOME/storages/dsh-model-guard-metrics.jsonl。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model guard",
+    "description": "Monitors main-session KV cache hit rates in the llm stream, sorts tool definitions deterministically, and restores the pinned reasoning effort. Optionally reroutes title generation, compaction, and memory extraction to models you configure; the main conversation model is never changed. Routing stays off until targets are configured and routingEnabled is true. Metrics append to $DSH_HOME/storages/dsh-model-guard-metrics.jsonl."
+  }
+}

@@ -1,0 +1,27 @@
+# DeepSeek Harness bundle patch for dsh-model-guard
+# 纯后端 LLM 请求护航与旁路路由插件：
+# - 首次启用默认 routingEnabled: false（先只做 KV Cache 命中率监控、工具字典序稳定化与参数锁定）
+# - 观察 metrics 日志稳定后，填入本机可用的低价 provider/model 并将 routingEnabled 改为 true
+- insert:
+    - id: model-guard
+      name: dsh-model-guard
+      config:
+        routingEnabled: false
+        sortToolsDeterministically: true
+        pinReasoningEffort: true
+        alertMinTurn: 2
+        minHitRateThreshold: 0.6
+        toolSchemaWarnTokens: 18000
+        # 开启旁路分流时取消下方注释并替换为本机已配置的 provider / model：
+        # titleRoute:
+        #   provider: ai
+        #   model: deepseek-flash
+        #   reasoningEffort: low
+        # compactionRoute:
+        #   provider: ai
+        #   model: deepseek-flash
+        #   reasoningEffort: low
+        # memoryRoute:
+        #   provider: ai
+        #   model: deepseek-flash
+        #   reasoningEffort: low
